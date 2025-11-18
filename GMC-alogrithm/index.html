@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentence Analyzer</title>
+    
+</head>
+<body>
+
+    <h2>Sentence Analyzer</h2>
+
+    <p>Type a sentence that ends with a period "."</p>
+
+    <input type="text" id="sentenceInput" placeholder="Enter your sentence here">
+    <button onclick="analyzeSentence()">Analyze</button>
+
+    <h3>Results:</h3>
+    <p id="lengthResult"></p>
+    <p id="wordResult"></p>
+    <p id="vowelResult"></p>
+
+    <script>
+        function analyzeSentence() {
+            
+            let sentence = document.getElementById("sentenceInput").value;
+
+            
+            let lengthCount = 0;
+            let wordCount = 1;   
+            let vowelCount = 0;
+
+            
+            let vowels = "aeiouAEIOU";
+
+        
+            for (let i = 0; i < sentence.length; i++) {
+                let ch = sentence[i];
+
+            
+                lengthCount++;
+
+                
+                if (vowels.includes(ch)) {
+                    vowelCount++;
+                }
+
+                
+                if (ch === " ") {
+                    wordCount++;
+                }
+
+                
+                if (ch === ".") {
+                    break;
+                }
+            }
+
+            
+            document.getElementById("lengthResult").innerText = "Length of sentence: " + lengthCount;
+            document.getElementById("wordResult").innerText = "Number of words: " + wordCount;
+            document.getElementById("vowelResult").innerText = "Number of vowels: " + vowelCount;
+        }
+    </script>
+
+</body>
+</html>
